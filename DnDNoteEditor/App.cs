@@ -1,4 +1,6 @@
-﻿namespace DnDNoteEditor
+﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace DnDNoteEditor
 {
     public class App
     {
@@ -10,7 +12,8 @@
             Console.WriteLine("1. Create new session log");
             Console.WriteLine("2. View all session logs");
             Console.WriteLine("3. Read a session log");
-            Console.WriteLine("4. Exit");
+            Console.WriteLine("4. Delete a session log");
+            Console.WriteLine("5. Exit");
             Console.WriteLine("Choose an Option: ");
 
             userResponse = Console.ReadLine();
@@ -39,6 +42,9 @@
                     Console.WriteLine("Read a session log");
                     break;
                 case "4":
+                    Console.WriteLine("Delete a session log");
+                    break;
+                case "5":
                     Console.WriteLine("Exit");
                     break;
 
@@ -52,12 +58,46 @@
             while (userResponse != "1" &&
                 userResponse != "2" &&
                 userResponse != "3" &&
-                userResponse != "4")
+                userResponse != "4" &&
+                userResponse != "5")
             {
-                Console.WriteLine("Please pick 1-4");
+                Console.WriteLine("Please pick 1-5");
                 userResponse = Console.ReadLine();
             }
             return userResponse;
+        }
+
+        public string CreateNewLog()
+        {
+            Console.WriteLine("Write your Session Title: ");
+            string sessionTitle = Console.ReadLine();
+            Console.WriteLine("Write the Session Date: ");
+            string sessionDate = Console.ReadLine();
+            Console.WriteLine("Write the Session's Locations: ");
+            string sessionLocations = Console.ReadLine();
+            Console.WriteLine("Write the Session's Major Events: ");
+            string sessionMajorEvents = Console.ReadLine();
+            Console.WriteLine("Write the Session's Important NPCs: ");
+            string sessionImportantNPCs = Console.ReadLine();
+            Console.WriteLine("Write the Session's Enemies: ");
+            string sessionEnemies = Console.ReadLine();
+            Console.WriteLine("Write the Loot earned during the Session: ");
+            string sessionLoot = Console.ReadLine();
+            Console.WriteLine("Write the Next Goals after the Session: ");
+            string sessionNextGoals = Console.ReadLine();
+
+
+            SessionLog SessionLog = new SessionLog(
+                sessionTitle, 
+                sessionDate, 
+                sessionLocations, 
+                sessionMajorEvents,
+                sessionImportantNPCs,
+                sessionEnemies,
+                sessionLoot,
+                sessionNextGoals); ///creating a new object of the SessionLog class utilizing 
+                                   ///the users input data
+            
         }
     }
 }
