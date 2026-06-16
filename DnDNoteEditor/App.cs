@@ -1,6 +1,4 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
-
-namespace DnDNoteEditor
+﻿namespace DnDNoteEditor
 {
     public class App
     {
