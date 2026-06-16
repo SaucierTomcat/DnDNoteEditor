@@ -4,6 +4,11 @@ namespace DnDNoteEditor
 {
     public class App
     {
+        private LogFileService _logFileService; ///Standard convention to start private variables with underscore local variable, saying that every app has a _logFileService
+        public App()
+        {
+            _logFileService = new LogFileService(); ///creating a new object of the class, dependency injection, give that app a value on startup
+        }
         public string MainMenu()
         {
             string? userResponse; ///creates variable, but doesn't initialize it, "?" after string means that variable is nullable or can take a null value
@@ -34,6 +39,8 @@ namespace DnDNoteEditor
             {
                 case "1":
                     Console.WriteLine("Create new session log");
+                    string filePath = CreateNewLog();
+                    Console.WriteLine($@"Log created and saved to {filePath}");
                     break;
                 case "2":
                     Console.WriteLine("View all session logs");
@@ -87,7 +94,7 @@ namespace DnDNoteEditor
             string sessionNextGoals = Console.ReadLine();
 
 
-            SessionLog SessionLog = new SessionLog(
+            SessionLog sessionLog = new SessionLog(
                 sessionTitle, 
                 sessionDate, 
                 sessionLocations, 
@@ -95,8 +102,11 @@ namespace DnDNoteEditor
                 sessionImportantNPCs,
                 sessionEnemies,
                 sessionLoot,
-                sessionNextGoals); ///creating a new object of the SessionLog class utilizing 
+                sessionNextGoals); ///creating a new object of the SessionLog class utilizing
                                    ///the users input data
+
+            string filePath = _logFileService.SaveLog(sessionLog); ///saves sessionLog data and then assigns what SaveLog returns, which is the filePath from SaveLog
+            return filePath;
             
         }
     }

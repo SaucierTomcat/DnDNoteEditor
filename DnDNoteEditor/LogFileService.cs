@@ -1,6 +1,4 @@
-﻿using System.IO.Enumeration;
-using System.Runtime.CompilerServices;
-using System.Security.Cryptography.X509Certificates;
+﻿using System.IO;
 
 namespace DnDNoteEditor
 {
@@ -29,7 +27,8 @@ namespace DnDNoteEditor
             {
                 Directory.CreateDirectory(_folderPath);
             }
-            string fileName = (sessionLog.Title + sessionLog.Date); ///setting properties of the log before we save it
+            string fileName = ValidDnDFileName(sessionLog.Title + sessionLog.Date); ///replaces invalid file path characters in Title and Date before setting that as the property of fileName
+                                                                                 ///setting properties of the log before we save it
 
             string entireFileData =
                 $@"Title; {sessionLog.Title}, 
@@ -42,9 +41,19 @@ namespace DnDNoteEditor
                 NextGoals; {sessionLog.NextGoals}"; ///combining all data points to create one variable with one long string value containing the multiple data points. Stored in one spot in RAM
 
 
-            string filePath = (_folderPath + fileName);
+            string filePath = (_folderPath + "\\" + fileName);
             File.WriteAllText(filePath, entireFileData); ///saves "entireFileData" variable to "_folderPath + fileName" path
             return filePath;
+        }
+        private string ValidDnDFileName(string text)
+        {
+            char[] invalidFileChars = Path.GetInvalidFileNameChars(); ///gets an array of invalid characters in a file name
+            foreach (char c in invalidFileChars)                    ///loops through each invalid character in the array
+            {
+                text = text.Replace(c, '-');                        ///checks each character in text and replaces any that match the invalid character in the loop with '-'
+            }
+            return text;                                            ///returns updated text
+            
         }
     }
 }
