@@ -7,9 +7,9 @@
         {
             _logFileService = new LogFileService(); ///creating a new object of the class, dependency injection, give that app a value on startup
         }
-        public string MainMenu()
+        public int MainMenu()
         {
-            string? userResponse; ///creates variable, but doesn't initialize it, "?" after string means that variable is nullable or can take a null value
+            int userResponse; ///creates variable, but doesn't initialize it, "?" after string means that variable is nullable or can take a null value
 
             Console.WriteLine("--D&D Session Journal--");
             Console.WriteLine("1. Create new session log");
@@ -19,57 +19,48 @@
             Console.WriteLine("5. Exit");
             Console.WriteLine("Choose an Option: ");
 
-            userResponse = Console.ReadLine();
+            userResponse = CheckIfInList(1, 5, "Please select an option", "Pick 1-5 from the list");
 
-            while (string.IsNullOrWhiteSpace(userResponse))
-            {
-                Console.WriteLine("Please pick an option");
-                userResponse = Console.ReadLine();
-            }
+            //userResponse = Console.ReadLine();
+
+            //while (string.IsNullOrWhiteSpace(userResponse))
+            //{
+            //    Console.WriteLine("Please pick an option");
+            //    userResponse = Console.ReadLine();
+            //}
             return userResponse;
         }
 
         public void Run()
         {
-            string userResponse = MainMenu();
-            userResponse = GetAnOption(userResponse);
+            int userResponse = MainMenu();
+            
+            //userResponse = GetAnOption(userResponse);
             switch (userResponse)
             {
-                case "1":
+                case 1:
                     Console.WriteLine("Create new session log");
                     string filePath = CreateNewLog();
                     Console.WriteLine($@"Log created and saved to {filePath}");
                     break;
-                case "2":
+                case 2:
                     Console.WriteLine("View all session logs");
+                    ViewAllSessionLogs();
                     break;
-                case "3":
+                case 3:
                     Console.WriteLine("Read a session log");
+                    ViewSessionLog();
                     break;
-                case "4":
+                case 4:
                     Console.WriteLine("Delete a session log");
                     break;
-                case "5":
+                case 5:
                     Console.WriteLine("Exit");
                     break;
 
 
             }
 
-        }
-
-        public string GetAnOption(string? userResponse)
-        {
-            while (userResponse != "1" &&
-                userResponse != "2" &&
-                userResponse != "3" &&
-                userResponse != "4" &&
-                userResponse != "5")
-            {
-                Console.WriteLine("Please pick 1-5");
-                userResponse = Console.ReadLine();
-            }
-            return userResponse;
         }
 
         public string CreateNewLog()
@@ -105,7 +96,49 @@
 
             string filePath = _logFileService.SaveLog(sessionLog); ///saves sessionLog data and then assigns what SaveLog returns, which is the filePath from SaveLog
             return filePath;
-            
+        }
+
+        public void ViewAllSessionLogs()
+        {
+            List<string> GetAllSessionLogs = _logFileService.GetAllSessionLogs(); /// creating GetSessionLog into a variable to avoid creating new instances each time it is used, saving it to RAM
+                                                                                  /// Separates responsibilites to allow App to focus on doing the app stuff and LogFilService can focus on the log stuff
+            Console.WriteLine("List of Session Logs:");
+            for (int i = 0; i < GetAllSessionLogs.Count; i++)
+            {
+                Console.WriteLine($@"{i + 1}. {GetAllSessionLogs[i]}");
+            }
+        }
+        public void ViewSessionLog()
+        {
+            List<string> GetAllSessionLogs = _logFileService.GetAllSessionLogs(); /// creating GetSessionLog into a variable to avoid creating new instances each time it is used, saving it to RAM
+                                                                                  /// Separates responsibilites to allow App to focus on doing the app stuff and LogFilService can focus on the log stuff
+            Console.WriteLine("List of Session Logs:");
+            for (int i = 0; i < GetAllSessionLogs.Count; i++)
+            {
+                Console.WriteLine($@"{i+1}. {GetAllSessionLogs[i]}");
+            }
+            int desiredSessionNumber = CheckIfInList(1, GetAllSessionLogs.Count, "Which session log would you like to view?", "That number was not in the folder, please pick a number within the list");
+
+            Console.WriteLine(_logFileService.ReadSessionLog(GetAllSessionLogs[desiredSessionNumber - 1]));
+        }
+
+        private int CheckIfInList(int minimum, int maximum, string startMessage, string repeatMessage) ///this method/function is an input validation, it's making sure the user input is in the range
+        {
+            while (true)
+            {
+                Console.WriteLine(Environment.NewLine + startMessage);
+                string start = Console.ReadLine();
+                if (int.TryParse(start, out int startInt)) ///converts to a number if possible
+                {
+                    if (startInt >= minimum && ///checks if the number is withing the range
+                        startInt <= maximum)
+                    {
+                        Console.WriteLine("");
+                        return startInt; ///if the number is in the range, it breaks the loop and returns that number choice
+                    }
+                }
+                Console.WriteLine(repeatMessage);
+            }
         }
     }
 }

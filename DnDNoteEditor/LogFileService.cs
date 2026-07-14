@@ -31,17 +31,16 @@ namespace DnDNoteEditor
                                                                                  ///setting properties of the log before we save it
 
             string entireFileData =
-                $@"Title; {sessionLog.Title}, 
-                Date; {sessionLog.Date},
-                Locations; {sessionLog.Locations},
-                MajorEvents; {sessionLog.MajorEvents},
-                ImportantNPCs; {sessionLog.ImportantNPCs},
-                Enemies; {sessionLog.Enemies},
-                Loot; {sessionLog.Loot},
-                NextGoals; {sessionLog.NextGoals}"; ///combining all data points to create one variable with one long string value containing the multiple data points. Stored in one spot in RAM
+                $@"{sessionLog.Title} {sessionLog.Date}{Environment.NewLine}{Environment.NewLine}" /// Title and Date
+                + $@"Locations:{Environment.NewLine}{sessionLog.Locations}{Environment.NewLine}{Environment.NewLine}"/// $ allows variables in string, @ ignores standard escape characters like /,
+                + $@"MajorEvents:{Environment.NewLine}{sessionLog.MajorEvents}{Environment.NewLine}{Environment.NewLine}"
+                + $@"ImportantNPCs:{Environment.NewLine}{sessionLog.ImportantNPCs}{Environment.NewLine}{Environment.NewLine}"
+                + $@"Enemies:{Environment.NewLine}{sessionLog.Enemies}{Environment.NewLine}{Environment.NewLine}"
+                + $@"Loot:{Environment.NewLine}{sessionLog.Loot}{Environment.NewLine}{Environment.NewLine}"
+                + $@"NextGoals:{Environment.NewLine}{sessionLog.NextGoals}"; ///combining all data points to create one variable with one long string value containing the multiple data points. Stored in one spot in RAM
 
 
-            string filePath = (_folderPath + "\\" + fileName);
+            string filePath = (_folderPath + "\\" + fileName + ".txt");
             File.WriteAllText(filePath, entireFileData); ///saves "entireFileData" variable to "_folderPath + fileName" path
             return filePath;
         }
@@ -54,6 +53,23 @@ namespace DnDNoteEditor
             }
             return text;                                            ///returns updated text
             
+        }
+
+        public List<string> GetAllSessionLogs()
+        {
+            string[] sessionLogsInFolderPath = Directory.GetFiles(_folderPath); /// [] after string means we are creating an array of strings
+            List<string> sessionLogsInFolder = new List<string>(); /// () are part of the 'new' keyword, like in: string username = new string()
+            foreach (string F in sessionLogsInFolderPath)
+            {
+                sessionLogsInFolder.Add(Path.GetFileNameWithoutExtension(F));
+            }
+            return sessionLogsInFolder;
+        }  
+
+        public string ReadSessionLog(string sessionLogTitle)
+        {
+            string sessionLogPath = _folderPath + "\\" + sessionLogTitle + ".txt";
+            return File.ReadAllText(sessionLogPath);
         }
     }
 }
