@@ -71,5 +71,19 @@ namespace DnDNoteEditor
             string sessionLogPath = _folderPath + "\\" + sessionLogTitle + ".txt";
             return File.ReadAllText(sessionLogPath);
         }
+
+        public bool DeleteSessionLog(string sessionLogTitle)
+        {
+            string sessionLogPath = _folderPath + "\\" + sessionLogTitle + ".txt";
+            if (File.Exists(sessionLogPath))
+            {
+                File.Delete(sessionLogPath);
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
     }
 }

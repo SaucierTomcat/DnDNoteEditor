@@ -53,6 +53,7 @@
                     break;
                 case 4:
                     Console.WriteLine("Delete a session log");
+                    DeleteSessionLog();
                     break;
                 case 5:
                     Console.WriteLine("Exit");
@@ -110,8 +111,8 @@
         }
         public void ViewSessionLog()
         {
-            List<string> GetAllSessionLogs = _logFileService.GetAllSessionLogs(); /// creating GetSessionLog into a variable to avoid creating new instances each time it is used, saving it to RAM
-                                                                                  /// Separates responsibilites to allow App to focus on doing the app stuff and LogFilService can focus on the log stuff
+            List<string> GetAllSessionLogs = _logFileService.GetAllSessionLogs(); 
+                                                                                  
             Console.WriteLine("List of Session Logs:");
             for (int i = 0; i < GetAllSessionLogs.Count; i++)
             {
@@ -120,6 +121,27 @@
             int desiredSessionNumber = CheckIfInList(1, GetAllSessionLogs.Count, "Which session log would you like to view?", "That number was not in the folder, please pick a number within the list");
 
             Console.WriteLine(_logFileService.ReadSessionLog(GetAllSessionLogs[desiredSessionNumber - 1]));
+        }
+
+        public void DeleteSessionLog()
+        {
+            List<string> GetAllSessionLogs = _logFileService.GetAllSessionLogs();
+
+            Console.WriteLine("List of Session Logs:");
+            for (int i = 0; i < GetAllSessionLogs.Count; i++)
+            {
+                Console.WriteLine($@"{i + 1}. {GetAllSessionLogs[i]}");
+            }
+            int desiredSessionNumber = CheckIfInList(1, GetAllSessionLogs.Count, "Which session log would you like to delete?", "That number was not in the folder, please pick a number within the list");
+
+            if (_logFileService.DeleteSessionLog(GetAllSessionLogs[desiredSessionNumber - 1]))
+            {
+                Console.WriteLine($@"Session {GetAllSessionLogs[desiredSessionNumber - 1]} was successfully deleted!");
+            }
+            else
+            {
+                Console.WriteLine("File not found.");
+            }
         }
 
         private int CheckIfInList(int minimum, int maximum, string startMessage, string repeatMessage) ///this method/function is an input validation, it's making sure the user input is in the range
